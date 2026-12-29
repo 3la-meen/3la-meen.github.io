@@ -2,6 +2,6 @@
 
 لعبة قعدات صحاب على موبايل واحد.
 
-**الموقع:** https://motasemadel101-ux.github.io/Ala-meen/
+**الموقع:** https://3la-meen.github.io/
 
 **تحميل:** [ala-meen.apk](../../releases/latest/download/ala-meen.apk)
