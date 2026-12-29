@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>على مين؟</title>
+<meta name="claude:search" content="على مين؟ لعبة حفلات وقعدات صحاب بالعامية المصرية على موبايل واحد. كل لاعب ياخد شخصية سرية، يتكلموا 5 دقايق، وبعدين يخمنوا شخصيات بعض وياخدوا نقط. Arabic pass-and-play party guessing game about hidden personalities.">
+<style>
+:root{--bg:#0f3d3e;--card:#fff8e7;--ink:#1d1b16;--sun:#f4b62c;--red:#d9442f;--soft:#cfe3dc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--card);font-family:Cairo,Tahoma,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:460px;margin:auto;padding:22px 18px 40px;text-align:center}
+h1{font-size:44px;margin:6px 0;color:var(--sun)}h2{margin:8px 0;font-size:26px}
+p{margin:8px 0;color:var(--soft)}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:20px 16px;margin:16px 0;border-bottom:6px solid var(--sun)}
+.card p{color:#5a5548}.big{font-size:28px;font-weight:900;color:var(--red);margin:6px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 16px;width:100%;margin:6px 0;background:var(--sun);color:var(--ink);cursor:pointer}
+button.alt{background:transparent;color:var(--card);border:2px solid #ffffff55}
+.card button.alt{color:var(--ink);border-color:#00000033}
+button:disabled{opacity:.4}
+input,select{font:inherit;width:100%;border-radius:12px;border:2px solid #0002;padding:10px 12px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}.row button{width:auto;margin:0;padding:8px 14px}
+label{display:block;text-align:start;font-weight:700;margin:10px 0 2px}
+.timer{font-size:84px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--sun);direction:ltr}
+.score{display:flex;justify-content:space-between;border-bottom:1px solid #0002;padding:8px 0;font-weight:700}
+.fx{animation:in .45s ease backwards}@keyframes in{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.big{animation:pop .6s cubic-bezier(.2,1.8,.4,1) both}@keyframes pop{from{transform:scale(.2);opacity:0}}
+.timer.hot{color:#ff6b57;animation:beat 1s infinite}@keyframes beat{40%{transform:scale(1.12)}}
+.bit{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+body{background:radial-gradient(circle at 50% 0,#1f7a6d 0,#0f3d3e 45%,#08252b 100%) fixed}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(#ffffff0b 0 10deg,transparent 10deg 20deg);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bg i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0,#f4b62c99 35%,transparent 70%);animation:up linear infinite}
+@keyframes up{25%{opacity:.25}50%{opacity:.8;transform:translate(25px,-55vh)}75%{opacity:.25}to{transform:translate(-10px,-115vh)}}
+#bulbs{display:flex;justify-content:space-around;border-top:2px solid #0006;position:relative;z-index:1}
+#bulbs b{width:11px;height:15px;border-radius:50%;margin-top:2px;background:currentColor;box-shadow:0 0 14px 4px currentColor;animation:blink 1.4s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.3}}
+main{position:relative;z-index:1}
+h1{text-shadow:0 4px 0 #d9442f,0 0 28px #f4b62c66}
+.langs{display:flex;gap:8px;justify-content:center}.langs button{width:auto;padding:6px 18px;background:#ffffff18;color:var(--card)}.langs button.sel{background:var(--sun);color:var(--ink)}
+.face{font-size:72px;line-height:1.2}
+.row button.av{width:52px;height:52px;padding:0;font-size:28px;border-radius:50%;background:#f4b62c33;flex:none}
+.row button.x{background:transparent;color:var(--ink)}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.faces button{margin:0;padding:6px 0;font-size:28px;background:#0000000d}.faces button.sel{background:var(--sun)}
+.card .faces+p,.card .faces{margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;max-height:360px;overflow-y:auto;padding:4px}
+.tile{margin:0;padding:10px 6px;font-size:13px;line-height:1.4;background:#ffffff16;color:var(--card);border:2px solid #ffffff22}
+.tile span{display:block;font-size:30px}.tile.sel{background:var(--sun);color:var(--ink);border-color:var(--card);transform:scale(1.04)}
+.who{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}.who span{font-size:13px}.who b{display:block;font-size:34px}
+.rules{text-align:start}.rules ol,.rules ul{padding-inline-start:20px;margin:8px 0}
+.gh{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:900;margin-bottom:10px}.gh span{font-size:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{width:auto;margin:0;padding:8px 14px;font-size:15px;border-radius:999px;background:#0f3d3e12;border:2px solid #0f3d3e33}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
+.field{display:flex;align-items:center;gap:12px;text-align:start;background:var(--card);border:2px solid transparent;margin:10px 0;padding:10px 14px;line-height:1.4}
+.field.done{border-color:var(--sun);box-shadow:0 0 14px #f4b62c66}.ff{font-size:36px}.fn{flex:1;font-size:18px}.fn small{display:block;font-weight:400;font-size:13px;color:#6d675a}
+.veil{position:fixed;inset:0;background:#000a;z-index:5}
+.sheet{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:auto;max-height:75vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;border-top:6px solid var(--sun);z-index:6;animation:rise .25s ease}
+@keyframes rise{from{transform:translateY(100%)}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-size:20px;font-weight:900}.sh button{width:auto;margin:0;padding:4px 12px;background:#0001}
+.list{overflow-y:auto;padding:0 14px 18px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;background:#0f3d3e0d;margin:6px 0}
+.list i{width:20px;height:20px;border-radius:50%;border:2px solid #0f3d3e88;flex:none}
+.list button[aria-pressed=true]{background:var(--sun)}.list button[aria-pressed=true] i{border:6px solid var(--red);background:#fff}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="bulbs" aria-hidden="true"></div>
+<main id="app"></main>
+<script>
+const TALK=300;
+const FACES=["😎","🤠","🥸","🤓","😇","🤡","👻","👽","🤖","🦁","🐼","🦊","🐸","🐵","👸","🤴","🧕","👳","👩‍🦱","🧔"];
+const T={
+ar:{title:"على مين؟",tag:"اتكلم بشخصيتك.. وإوعى تقول إنت مين 🎭",player:"اللاعب",name:"اسم اللاعب",del:"حذف",add:"+ لاعب كمان",face:"اختار وشك",scene:"اختار الموقف",random:"عشوائي",start:"يلا نلعب",pass:"ادّي الموبايل لـ",peek:"محدش يبص غيرك 👀",show:"وريني شخصيتي",secretYou:"🤫 إنت الشخصية السرية",yours:"شخصيتك",hide:"حفظتها، خبّيها",theScene:"الموقف",center:"حطوا الموبايل في النص. اتكلموا 5 دقايق، ومحدش يصرّح بشخصيته.",go:"ابدأ العدّاد",pause:"وقّف مؤقتاً",resume:"كمّل",vote:"خلصنا، نخمّن",careful:"فيه واحد فيكم شخصيته سرية.. خلي بالك منه 😏",voteTime:"وقت التخمين. متخليش حد يشوف.",startVote:"ابدأ تخميني",guessOf:"تخمين",choose:"اختار...",save:"سجّل تخميني",revealing:"الموبايل بيكشف..",of:"من",reveal:"اكشف 🥁",wasSecret:"🤫 الشخصية السرية!",caught:"اللي قفشوه: ",nobody:"محدش قفشه 😎",next:"اللي بعده",result:"النتيجة",and:" و ",pts:"نقطة",again:"دور جديد بنفس اللعيبة",home:"🏠 الرئيسية",sure:"ترجع للرئيسية؟ الدور الحالي هيتلغي.",yes:"أيوه، ارجع",no:"لا، كمّل",on:"🔊 الصوت شغال",off:"🔇 الصوت مقفول",how:"📖 إزاي تلعب؟",rules:"⚖️ القواعد",
+steps:["اكتبوا أساميكم، وكل واحد يختار وشه.","اختاروا الموقف.","لفّوا الموبايل، وكل واحد يشوف شخصيته لوحده.","اتكلموا 5 دقايق، وكل واحد يرد بأسلوب شخصيته.","كل واحد يخمّن شخصيات الباقيين في السر.","الموبايل يكشف الشخصيات ويحسب النقط."],
+ruleList:["من 3 لـ 8 لاعيبة.","ممنوع تقول اسم شخصيتك أو وصفها صراحةً.","ممنوع توري شاشتك لحد.","لازم كل واحد يشارك في الكلام.","فيه لاعب واحد شخصيته سرية وأصعب.","التخمين الصح بنقطة، ولو على الشخصية السرية بنقطتين.","قائمة التخمين فيها شخصيات زيادة للتمويه.","أعلى نقط يكسب 🏆"],
+scenes:["أنتم في طيارة حصل فيها عطل ✈️", "أنتم في مطعم والفاتورة غالية جداً 🍽️", "أنتم في مقابلة شغل جماعية 💼", "أنتم في اجتماع لاختيار رئيس الفريق 👔", "أنتم في جزيرة ومعاكم أكل يكفي شخصين بس 🏝️", "أنتم في ميكروباص والسواق رافض يمشي غير لما يكمل 🚐", "أنتم بتنظموا فرح صاحبكم والميزانية خلصت 💍", "الأسانسير وقف بيكم بين دورين 🛗", "أنتم في طابور مصلحة حكومية والسيستم واقع 🗂️", "النور قطع وأنتم بتتفرجوا على ماتش مهم ⚽", "أنتم في فرح والنور قطع 💡", "أنتم في عزومة والأكل طلع محروق 🍗", "أنتم في المصيف والشاليه طلع مش زي الصور 🏖️", "أنتم في امتحان والمراقب قفش برشامة 📝", "أنتم كسبتوا مليون جنيه مع بعض 💰", "أنتم في بيت مسكون بالليل 👻", "أنتم في الساحل ومعاكم عربية واحدة عطلت 🚗", "أنتم في جروب العيلة وحد بعت رسالة غلط 📱", "أنتم في الجيم أول يوم 🏋️", "أنتم في سوبر ماركت والكاشير مفيش معاه فكة 🛒", "أنتم في رحلة وتاهتوا في الصحرا 🐪", "أنتم بتشتروا هدية لصاحبكم ومختلفين 🎁", "أنتم طلعتوا على التلفزيون لايف 📺"],qs:["الطيار بيقول فيه عطل ولازم نرمي الشنط.. هتعمل إيه؟", "الفاتورة طلعت 9000 جنيه.. هتتصرف إزاي؟", "المدير سألكم: ليه نختارك إنت بالذات؟ هترد بإيه؟", "ليه إنت أحق واحد تبقى رئيس الفريق؟", "الأكل يكفي اتنين بس.. مين ياكل وليه؟", "السواق مش هيتحرك وإنتوا متأخرين.. هتعمل إيه؟", "المعازيم جعانين ومفيش فلوس للأكل.. هتتصرف إزاي؟", "الأسانسير مش راضي يتحرك ومفيش شبكة.. هتعمل إيه؟", "الموظف بيقول تعالوا بكرة.. هتتصرف إزاي؟", "الماتش في الدقيقة 89 والنور قطع.. هتعمل إيه؟", "العروسة داخلة دلوقتي والدي جي سكت.. هتتصرف إزاي في الموقف ده؟", "صاحبة البيت سألتكم: إيه رأيكم في الأكل؟ هتردوا بإيه؟", "صاحب الشاليه مش راضي يرجّع الفلوس.. هتعملوا إيه؟", "المراقب بيسأل: دي بتاعة مين؟ هتقول إيه؟", "الفلوس هتتقسم إزاي ومين ياخد أكتر؟", "سمعتوا خبط من الأوضة المقفولة.. مين هيفتح؟", "مفيش ونش غير الصبح.. هتقضوا الليلة إزاي؟", "الرسالة كانت عن خالتك.. هتلحقوا الموقف إزاي؟", "الكابتن طلب 100 عدّة.. هتعملوا إيه؟", "عايز يديكم لبان بالباقي.. هترد إزاي؟", "الشبكة واقعة والمية قربت تخلص.. إيه الخطة؟", "كل واحد يقنع الباقيين: نجيب إيه وليه؟", "المذيع سألكم: إيه رسالتكم للشعب؟"],roles:[["الخوّاف", "كل حاجة عندك كارثة"], ["الفهلوي", "عندك حل لكل حاجة ومعارف في كل حتة"], ["البخيل", "أي قرش بيطلع بيوجعك"], ["الزعيم", "لازم أنت اللي تقرر"], ["المتفائل", "كله خير مهما حصل"], ["النكدي", "أكيد هتبوظ، إنت كنت عارف"], ["الفيلسوف", "بتحوّل أي موقف لحكمة عميقة"], ["الدراما كوين", "كل حاجة حصلت لك إنت بالذات"], ["الرغّاي", "عندك قصة حصلت لابن خالتك في كل موضوع"], ["المصلحجي", "بتدوّر هتطلع بإيه"], ["أم العيال", "قلقان على الكل: أكلتوا؟ لابسين تقيل؟"], ["المحامي", "بتعترض على أي كلام وتطلب دليل"], ["البارد", "ولا أي حاجة فارقة معاك"], ["المؤامراتي", "الموضوع ده مترتب، صدقوني"], ["المنظّم", "لازم خطة ونقط وتوزيع أدوار"], ["الهزّار", "بتقلب أي حاجة جد لنكتة"], ["الموسوسة", "بتعقّم كل حاجة وخايف من الجراثيم"], ["المؤثر", "كل موقف عندك محتوى ولازم تصوّره"], ["النوّام", "كل اللي عايزه تنام"], ["الحنين", "كل حاجة بتفكرك بأيام زمان"], ["أبو العُرّيف", "عارف كل حاجة أحسن من أي حد"], ["الطيّب زيادة", "بتسامح وتعتذر حتى لو مش غلطان"], ["العصبي", "بتتنرفز من أقل حاجة"], ["المكسوف", "بتتكلم بالعافية وبتوافق على أي حاجة"], ["التاجر", "أي موقف تحوّله لبيزنس"], ["الرومانسي", "شايف الحب في كل حاجة"], ["الشكّاك", "مش مصدق حد ولا حتى نفسك"], ["المستعجل", "وراك مشوار وعايز تخلص"], ["الرياضي", "أي مشكلة حلها تمرين ونظام صحي"], ["الحاجّة الدعّاية", "بتدعي للكل وعلى الكل"]],secrets:[["مليونير عامل فيها غلبان", "إنت غني جداً بس بتحاول تبان على قد حالك"], ["مش فاهم وعامل فيها مثقف", "إنت مش فاهم أي حاجة بس بتتكلم بكلام كبير"], ["خايف وعامل فيها أسد", "إنت مرعوب من جواك بس بتمثل الشجاعة"], ["غيران وعامل فيها مبسوط", "إنت متغاظ من الكل بس بتمدح فيهم"], ["جعان ومكسوف يقول", "كل تفكيرك في الأكل بس بتحاول تداريه"], ["جاسوس", "عايز تعرف أسرار الكل من غير ما ياخدوا بالهم"], ["متورّط وعامل فيها بريء", "إنت سبب المشكلة دي كلها ومش عايز حد يعرف"], ["مستقيل وعامل فيها متحمس", "إنت زهقان وعايز تمشي بس بتمثل الحماس"], ["معجب بواحد فيكم", "اختار حد في سرّك وأيّده في أي حاجة من غير ما تتكشف"], ["من المستقبل", "إنت عارف اللي هيحصل وبتلمّح من غير ما تقول"]]},
+en:{title:"Who, Me?",tag:"Talk in character.. but never say who you are 🎭",player:"Player",name:"Player name",del:"Remove",add:"+ Add player",face:"Pick your face",scene:"Pick a situation",random:"Random",start:"Let's play",pass:"Pass the phone to",peek:"Eyes on your own screen 👀",show:"Show my character",secretYou:"🤫 You are the secret character",yours:"Your character",hide:"Got it, hide it",theScene:"The situation",center:"Put the phone in the middle. Talk for 5 minutes and never name your character.",go:"Start timer",pause:"Pause",resume:"Resume",vote:"Done, let's guess",careful:"One of you is a secret character.. watch out 😏",voteTime:"Time to guess. Don't let anyone see.",startVote:"Start guessing",guessOf:"Guesses of",choose:"Choose...",save:"Save my guesses",revealing:"Revealing..",of:"of",reveal:"Reveal 🥁",wasSecret:"🤫 The secret character!",caught:"Caught by: ",nobody:"Nobody got it 😎",next:"Next",result:"Results",and:" & ",pts:"pts",again:"New round, same players",home:"🏠 Home",sure:"Go home? This round will be lost.",yes:"Yes, go home",no:"No, keep playing",on:"🔊 Sound on",off:"🔇 Sound off",how:"📖 How to play",rules:"⚖️ Rules",
+steps:["Enter your names and pick your faces.","Pick a situation.","Pass the phone so each player sees their character alone.","Talk for 5 minutes, each in character.","Everyone secretly guesses the others.","The phone reveals the characters and counts points."],
+ruleList:["3 to 8 players.","Never say your character's name or description.","Don't show your screen to anyone.","Everyone has to join the talk.","One player gets a harder secret character.","A correct guess is 1 point, 2 for the secret character.","The guess list has extra decoy characters.","Most points wins 🏆"],
+scenes:["Your plane has a problem ✈️","The restaurant bill is huge 🍽️","A group job interview 💼","Choosing a team leader 👔","On an island with food for two 🏝️","The microbus driver won't move until it's full 🚐","A friend's wedding and the budget is gone 💍","The elevator is stuck 🛗","Government office queue, system down 🗂️","Power cut during a big match ⚽","A wedding and the power goes out 💡","A dinner invite and the food is burnt 🍗","The beach chalet looks nothing like the photos 🏖️","Caught with a cheat sheet in an exam 📝","You won a million together 💰","A haunted house at night 👻","Your only car broke down on the coast 🚗","Wrong message in the family group 📱","First day at the gym 🏋️","The cashier has no change 🛒","Lost in the desert 🐪","Arguing over a friend's gift 🎁","You're live on TV 📺"],
+qs:["The pilot says throw the bags out. What do you do?","The bill is 9,000 pounds. How do you handle it?","Why should we pick you? What do you say?","Why are you the best leader?","Food for two only. Who eats and why?","You're late and the driver won't move. What now?","Guests are hungry and there's no money. What's your move?","It won't move and there's no signal. What do you do?","The clerk says come back tomorrow. What do you do?","Minute 89 and the power is out. What do you do?","The bride is walking in and the DJ goes silent. What do you do?","The host asks how the food is. What do you say?","The owner won't refund you. What do you do?","The proctor asks whose it is. What do you say?","How do you split it, and who gets more?","Knocking from the locked room. Who opens?","No tow truck till morning. How do you spend the night?","It was about your aunt. How do you save it?","The coach wants 100 reps. What do you do?","He offers gum as change. What do you say?","No signal and little water. What's the plan?","Convince the others: what should we buy and why?","The host asks your message to the nation."],
+roles:[["The Scaredy","Everything is a disaster"],["The Fixer","A trick and a contact for everything"],["The Cheapskate","Every coin spent hurts"],["The Boss","You must be the one deciding"],["The Optimist","It's all for the best"],["The Grump","You knew it would go wrong"],["The Philosopher","Every moment becomes deep wisdom"],["The Drama Queen","It all happens to you personally"],["The Chatterbox","A cousin story for every topic"],["The Opportunist","What's in it for you?"],["The Mom","Did everyone eat? Dressed warm?"],["The Lawyer","Object and demand proof"],["The Chill One","Nothing bothers you"],["The Conspiracist","This was all planned"],["The Planner","We need a plan and roles"],["The Joker","Everything serious becomes a joke"],["The Germaphobe","Sanitize everything"],["The Influencer","Everything is content"],["The Sleeper","You just want to sleep"],["The Nostalgic","Everything reminds you of the old days"],["The Know-it-all","You know better than anyone"],["Too Nice","You apologize even when it's not your fault"],["The Hothead","The smallest thing sets you off"],["The Shy One","You barely speak and agree to anything"],["The Merchant","Turn every situation into business"],["The Romantic","You see love in everything"],["The Doubter","You trust no one"],["The Rusher","You're in a hurry"],["The Athlete","Exercise and diet solve everything"],["The Blesser","You pray for, or against, everyone"]],
+secrets:[["Millionaire acting broke","You're very rich but hide it"],["Clueless acting intellectual","You understand nothing but use big words"],["Scared acting brave","You're terrified but act fearless"],["Jealous acting happy","You're annoyed but keep praising everyone"],["Hungry but shy","You only think of food and hide it"],["The Spy","Get everyone's secrets unnoticed"],["Guilty acting innocent","You caused this and hide it"],["Bored acting excited","You want to leave but fake enthusiasm"],["Secret admirer","Secretly pick someone and back them"],["From the future","You know what happens and only hint"]]}};
+const fresh=()=>({step:"setup",lang:"ar",names:["","",""],faces:[0,1,2],pick:-1,scene:-1,current:0,players:[],options:[],i:0,open:false,end:0,left:TALK,guess:[],scores:[]});
+let S=fresh(),tick,asking=false,mute=false,ac,shown="";
+try{mute=localStorage.getItem("amelly-mute")==="1"}catch(e){}
+const app=document.getElementById("app");
+const L=()=>T[S.lang];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const role=id=>L()[id[0]==="s"?"secrets":"roles"][+id.slice(1)];
+const scene=()=>L().scenes[S.current];
+const question=()=>L().qs[S.current];
+function save(){try{localStorage.setItem("amelly2",JSON.stringify(S))}catch(e){}}
+const btn=(a,t,c="",v="")=>`<button class="${c}" data-a="${a}" data-v="${v}">${t}</button>`;
+const passCard=(p,txt)=>`<p>${L().pass}</p><div class="face">${FACES[p.face]}</div><h1>${esc(p.name)}</h1><div class="card"><p>${txt}</p>`;
+function setup(){
+ const t=L();
+ const players=S.names.map((n,i)=>`<div class="row">${btn("pick",FACES[S.faces[i]],"av",i).replace("<button ",`<button aria-label="${t.face}" `)}<input data-n="${i}" value="${esc(n)}" maxlength="18" placeholder="${t.player} ${i+1}" aria-label="${t.name} ${i+1}">${S.names.length>3?`<button class="x" data-a="del" data-v="${i}" aria-label="${t.del}">✕</button>`:""}</div>${S.pick===i?`<p>${t.face}</p><div class="faces">${FACES.map((f,k)=>`<button data-a="face" data-v="${k}" class="${S.faces[i]===k?"sel":""}" ${S.faces.includes(k)&&S.faces[i]!==k?"disabled":""}>${f}</button>`).join("")}</div>`:""}`).join("");
+ const tile=(i,icon,text)=>`<button class="tile ${S.scene===i?"sel":""}" data-a="scene" data-v="${i}" aria-pressed="${S.scene===i}"><span>${icon}</span>${text}</button>`;
+ const tiles=tile(-1,"🎲",t.random)+t.scenes.map((s,i)=>{const k=s.lastIndexOf(" ");return tile(i,s.slice(k+1),s.slice(0,k).replace(/^أنتم /,""))}).join("");
+ const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+ return `<div class="langs">${btn("lang","عربي",S.lang==="ar"?"sel":"","ar")}${btn("lang","English",S.lang==="en"?"sel":"","en")}</div><h1>${t.title}</h1><p>${t.tag}</p><div class="card">${players}${S.names.length<8?btn("add",t.add,"alt"):""}</div><h2>${t.scene}</h2><div class="tiles">${tiles}</div>${btn("start",t.start)}<div class="card rules"><h2>${t.how}</h2><ol>${li(t.steps)}</ol><h2>${t.rules}</h2><ul>${li(t.ruleList)}</ul></div>`;
+}
+function view(){
+ const t=L(),P=S.players,me=P[S.i];
+ if(S.step==="setup")return setup();
+ if(S.step==="roles"){if(!S.open)return passCard(me,t.peek)+btn("open",t.show)+"</div>";
+  const r=role(me.role);return `<div class="face">${FACES[me.face]}</div><h2>${esc(me.name)}</h2><div class="card"><p>${me.role[0]==="s"?t.secretYou:t.yours}</p><div class="big">${r[0]}</div><p>${r[1]}</p></div>${btn("next",t.hide)}`;}
+ if(S.step==="ready")return `<h2>${t.theScene}</h2><div class="card"><div class="big">${scene()}</div><p><b>❓ ${question()}</b></p><p>${t.center}</p></div>${btn("go",t.go)}`;
+ if(S.step==="talk")return `<p>${scene()}</p><h2>❓ ${question()}</h2><div class="timer" id="t"></div><div class="who">${P.map(p=>`<span><b>${FACES[p.face]}</b>${esc(p.name)}</span>`).join("")}</div>${btn("pause",S.end?t.pause:t.resume,"alt")}${btn("vote",t.vote)}<p>${t.careful}</p>`;
+ if(S.step==="vote"){if(!S.open)return passCard(me,t.voteTime)+btn("open",t.startVote)+"</div>";
+  const opts=S.options.filter(o=>o!==me.role),G=S.guess[S.i],j=S.sheet;
+  const fields=P.map((p,k)=>k===S.i?"":`<button class="field ${G[k]?"done":""}" data-a="sheet" data-v="${k}"><span class="ff">${FACES[p.face]}</span><span class="fn"><small>${esc(p.name)}</small>${G[k]?role(G[k])[0]:t.choose}</span><span>▾</span></button>`).join("");
+  const sheet=j==null?"":`<div class="veil" data-a="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="sh">${FACES[P[j].face]} ${esc(P[j].name)}<button data-a="close" aria-label="✕">✕</button></div><div class="list">${opts.map(o=>`<button data-a="guess" data-v="${j}:${o}" aria-pressed="${G[j]===o}">${role(o)[0]}<i></i></button>`).join("")}</div></div>`;
+  return `<h2>${FACES[me.face]} ${t.guessOf} ${esc(me.name)}</h2>${fields}${btn("voted",t.save)}${sheet}`;}
+ if(S.step==="reveal"){const p=me,ok=P.filter((q,k)=>k!==S.i&&S.guess[k][S.i]===p.role).map(q=>FACES[q.face]+" "+esc(q.name));
+  return `<p>${t.revealing} ${S.i+1} ${t.of} ${P.length}</p><div class="face">${FACES[p.face]}</div><h1>${esc(p.name)}</h1>${!S.open?btn("open",t.reveal):`<div class="card">${p.role[0]==="s"?`<p>${t.wasSecret}</p>`:""}<div class="big">${role(p.role)[0]}</div><p>${ok.length?t.caught+ok.join(" • "):t.nobody}</p></div>${btn("nextr",S.i+1<P.length?t.next:t.result)}`}`;}
+ const top=Math.max(...S.scores),win=P.filter((p,i)=>S.scores[i]===top);
+ return `<h1>🏆</h1><div class="face">${win.map(p=>FACES[p.face]).join("")}</div><h2>${win.map(p=>esc(p.name)).join(t.and)}</h2><div class="card">${P.map((p,i)=>[p,S.scores[i]]).sort((a,b)=>b[1]-a[1]).map(([p,s])=>`<div class="score"><span>${FACES[p.face]} ${esc(p.name)}</span><span>${s} ${t.pts}</span></div>`).join("")}</div>${btn("again",t.again)}`;
+}
+function tone(f,t=0,d=.12,type="triangle",v=.2){
+ if(mute)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}
+}
+const SFX={
+ tap:()=>tone(520,0,.07),
+ secret:()=>[220,233,220,185].forEach((f,i)=>tone(f,i*.18,.22,"sawtooth",.12)),
+ role:()=>[523,659,784].forEach((f,i)=>tone(f,i*.09,.18)),
+ go:()=>[392,523,784].forEach((f,i)=>tone(f,i*.12,.2,"square",.12)),
+ drum:()=>{for(let i=0;i<14;i++)tone(110,i*.05,.05,"square",.1);tone(880,.75,.4)},
+ alarm:()=>[0,.3,.6].forEach(t=>tone(988,t,.22,"square",.18)),
+ win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.25))
+};
+function confetti(){for(let i=0;i<80;i++){const b=document.createElement("i");b.className="bit";b.style.cssText=`left:${Math.random()*100}vw;background:${["#f4b62c","#d9442f","#4ec9a8","#fff8e7","#7aa8ff"][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.appendChild(b);setTimeout(()=>b.remove(),4200)}}
+function effect(a){
+ const me=S.players[S.i],sec=me&&me.role[0]==="s";
+ if(a==="open"&&S.step==="roles")sec?SFX.secret():SFX.role();
+ else if(a==="open"&&S.step==="reveal"){SFX.drum();if(sec)setTimeout(confetti,750)}
+ else if(a==="nextr"&&S.step==="end"){SFX.win();confetti()}
+ else if(a==="go")SFX.go();
+ else SFX.tap();
+}
+function clock(){
+ const el=document.getElementById("t");if(!el)return;
+ const s=S.end?Math.max(0,Math.ceil((S.end-Date.now())/1000)):S.left;
+ const txt=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ if(S.end&&s>0&&s<=10&&el.textContent&&el.textContent!==txt)tone(1200,0,.08,"square",.15);
+ el.textContent=txt;el.classList.toggle("hot",s<=10);
+ if(s===0&&S.end){S.end=0;S.left=0;SFX.alarm();try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}go("vote")}
+}
+function render(){
+ const t=L(),key=[S.step,S.i,S.open].join();
+ if(document.documentElement){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.title=t.title}
+ if(key!==shown){app.className="";void app.offsetWidth;app.className="fx";shown=key}
+ const bar=S.step==="setup"?"":asking?`<div class="card"><p>${t.sure}</p>${btn("reset",t.yes)}${btn("stay",t.no,"alt")}</div>`:btn("ask",t.home,"alt");
+ app.innerHTML=view()+bar+btn("mute",mute?t.off:t.on,"alt");
+ save();clearInterval(tick);if(S.step==="talk"){tick=setInterval(clock,250);clock()}
+}
+function go(step){S.sheet=null;S.step=step;S.i=0;S.open=false;render();scrollTo(0,0)}
+function deal(){
+ const names=S.names.map((n,i)=>n.trim()||L().player+" "+(i+1));
+ const ids=(n,p)=>shuffle([...Array(n).keys()]).map(i=>p+i);
+ const roles=ids(L().roles.length,"r"),secret=ids(L().secrets.length,"s"),who=Math.random()*names.length|0;
+ S.players=names.map((name,i)=>({name,face:S.faces[i],role:i===who?secret[0]:roles[i]}));
+ S.options=shuffle([...S.players.map(p=>p.role),...roles.slice(names.length,names.length+2),secret[1]]);
+ S.current=S.scene<0?Math.random()*L().scenes.length|0:S.scene;
+ S.guess=names.map(()=>({}));S.left=TALK;S.end=0;S.pick=-1;go("roles");
+}
+const A={
+ lang:v=>S.lang=v,
+ guess:v=>{const[j,o]=v.split(":");S.guess[S.i][j]=o;S.sheet=null},
+ sheet:v=>S.sheet=+v,close:()=>S.sheet=null,
+ add:()=>{S.names.push("");S.faces.push(FACES.findIndex((f,k)=>!S.faces.includes(k)));S.pick=-1},
+ del:v=>{S.names.splice(+v,1);S.faces.splice(+v,1);S.pick=-1},
+ pick:v=>S.pick=S.pick===+v?-1:+v,
+ face:v=>{S.faces[S.pick]=+v;S.pick=-1},
+ scene:v=>S.scene=+v,
+ start:deal,again:deal,
+ reset:()=>{const{names,faces,lang}=S;S=fresh();Object.assign(S,{names,faces,lang});asking=false},
+ ask:()=>asking=true,stay:()=>asking=false,
+ mute:()=>{mute=!mute;try{localStorage.setItem("amelly-mute",mute?"1":"0")}catch(e){}},
+ open:()=>S.open=true,
+ next:()=>{S.open=false;if(++S.i>=S.players.length)go("ready")},
+ go:()=>{S.end=Date.now()+TALK*1000;go("talk")},
+ pause:()=>{if(S.end){S.left=Math.max(0,Math.ceil((S.end-Date.now())/1000));S.end=0}else S.end=Date.now()+S.left*1000},
+ vote:()=>{S.end=0;go("vote")},
+ voted:()=>{S.open=false;if(++S.i>=S.players.length){
+   S.scores=S.players.map((_,k)=>S.players.reduce((n,p,j)=>n+(j!==k&&S.guess[k][j]===p.role?(p.role[0]==="s"?2:1):0),0));go("reveal")}},
+ nextr:()=>{S.open=false;if(++S.i>=S.players.length)S.step="end"}
+};
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;A[b.dataset.a](b.dataset.v);effect(b.dataset.a);render()});
+app.addEventListener("input",e=>{const t=e.target;if(t.dataset.n!==undefined)S.names[t.dataset.n]=t.value;else if(t.dataset.g!==undefined)S.guess[S.i][t.dataset.g]=t.value;save()});
+function start(d){
+ let v=d&&d.step?d:null;
+ if(!v)try{v=JSON.parse(localStorage.getItem("amelly2"))}catch(e){}
+ if(v&&v.faces){S=v;if(S.step==="roles"||S.step==="vote")S.open=false}
+ else try{const o=JSON.parse(localStorage.getItem("amelly"));if(o&&o.names){S.names=o.names;S.faces=o.names.map((n,i)=>i)}}catch(e){}
+ render();
+}
+(()=>{const bg=document.getElementById("bg"),bulbs=document.getElementById("bulbs");if(!bg||!bulbs)return;
+ for(let i=0;i<30;i++){const e=document.createElement("i"),d=10+Math.random()*14,z=8+Math.random()*(i%5?16:42);e.style.cssText=`left:${Math.random()*96}%;width:${z}px;height:${z}px;animation-duration:${d}s;animation-delay:-${Math.random()*d}s`;bg.appendChild(e)}
+ for(let i=0;i<12;i++){const b=document.createElement("b");b.style.cssText=`color:${["#f4b62c","#ff6b57","#4ec9a8","#7aa8ff"][i%4]};animation-delay:-${i*.3}s;transform:translateY(${i%2*5}px)`;bulbs.appendChild(b)}
+})();
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
