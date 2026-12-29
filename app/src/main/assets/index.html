@@ -164,7 +164,17 @@ function render(){
  save();clearInterval(tick);if(S.step==="talk"){tick=setInterval(clock,250);clock()}
 }
 function go(step){S.sheet=null;S.step=step;S.i=0;S.open=false;render();scrollTo(0,0)}
+// anonymous counter: only two totals (devices and rounds), only inside the Android app
+function count(){
+ if(!window.location||location.protocol!=="file:")return;
+ const hit=k=>fetch("https://abacus.jasoncameron.dev/hit/ala-meen-f8462983/"+k,{cache:"no-store"});
+ try{
+  hit("rounds").catch(()=>{});
+  if(!localStorage.getItem("amelly-counted"))hit("devices").then(r=>{if(r.ok)localStorage.setItem("amelly-counted","1")}).catch(()=>{});
+ }catch(e){}
+}
 function deal(){
+ count();
  const names=S.names.map((n,i)=>n.trim()||L().player+" "+(i+1));
  const ids=(n,p)=>shuffle([...Array(n).keys()]).map(i=>p+i);
  const roles=ids(L().roles.length,"r"),secret=ids(L().secrets.length,"s"),who=Math.random()*names.length|0;
