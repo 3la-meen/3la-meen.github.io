@@ -4,4 +4,3 @@
 
 **الموقع:** https://3la-meen.github.io/
 
-**تحميل:** [ala-meen.apk](../../releases/latest/download/ala-meen.apk)
