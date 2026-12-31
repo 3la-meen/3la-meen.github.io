@@ -26,7 +26,7 @@ input{width:100%;font:inherit;background:#ffffff12;border:2px solid #ffffff22;bo
 .bad{background:#c2334d;border-radius:18px;padding:12px;margin-top:14px;font-weight:700}
 .good{background:#1f8f7a;border-radius:18px;padding:12px;margin-top:14px;font-weight:700}
 ul{list-style:none;padding:0;text-align:start}li{border-bottom:1px solid #ffffff18;padding:8px 0}
-.dice{font-size:64px;display:inline-block;animation:roll 2.4s ease-in-out infinite}
+.dice{display:inline-block;animation:float 2.4s ease-in-out infinite}
 #app>*{animation:up .45s cubic-bezier(.2,.9,.3,1.3) both}
 #app>*:nth-child(2){animation-delay:.07s}#app>*:nth-child(3){animation-delay:.14s}#app>*:nth-child(4){animation-delay:.21s}
 button.b:active,button.o:active{transform:scale(.96)}
@@ -40,7 +40,7 @@ button.b:active,button.o:active{transform:scale(.96)}
 @keyframes flip{from{opacity:0;transform:perspective(700px) rotateY(90deg)}}
 @keyframes stamp{from{opacity:0;transform:scale(3) rotate(-18deg)}}
 @keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
-@keyframes roll{50%{transform:rotate(200deg) scale(1.15)}}
+@keyframes float{50%{transform:translateY(-10px) scale(1.06)}}
 @keyframes police{0%,40%{box-shadow:inset 0 0 90px 20px #ff2d4d}20%,60%{box-shadow:inset 0 0 90px 20px #2d6bff}100%{box-shadow:inset 0 0 0 0 #0000}}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}#fx{display:none}}
@@ -49,7 +49,7 @@ button.b:active,button.o:active{transform:scale(.96)}
 <body>
 <div id="fx" aria-hidden="true"></div>
 <main>
-<nav><a href="../">‹ الموقع</a><span><button id="snd" aria-label="الصوت">🔊</button>&nbsp;&nbsp;<button id="again">من الأول</button></span></nav>
+<nav><a href="../">‹ الموقع</a><span><button id="snd" aria-label="الصوت"></button>&nbsp;&nbsp;<button id="again">من الأول</button></span></nav>
 <div id="app"></div>
 </main>
 <script>
@@ -147,7 +147,7 @@ function render(){
   if(S.step==="setup"){
     h=`<h1>طور الجريمة</h1><p>من ٤ لـ ٨ لاعيبة. من ٦ لاعيبة يبقى فيه اتنين مجرمين.</p><div class="card">`+
     S.names.map((v,k)=>`<input data-n="${k}" value="${esc(v)}" placeholder="لاعب ${k+1}" maxlength="16">`).join("")+
-    (S.names.length<8?`<button class="o" data-a="add">+ لاعب</button>`:"")+(S.names.length>4?`<button class="o" data-a="del">- لاعب</button>`:"")+`</div><div class="card"><div class="dice">🎲</div><h2>القضية عشوائية</h2><p>${CASES.length} قضية، ومش هتتكرر غير لما تخلصوهم.</p></div>`+btn("deal","يلا نوزع");
+    (S.names.length<8?`<button class="o" data-a="add">+ لاعب</button>`:"")+(S.names.length>4?`<button class="o" data-a="del">- لاعب</button>`:"")+`</div><div class="card"><div class="dice"><svg width="84" height="84" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ce0b8"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient></defs><rect width="96" height="96" rx="28" fill="url(#g3)"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34h14c14 0 16 28 30 28h12M20 62h14c14 0 16-28 30-28h12"/><path d="M68 26l9 8-9 8M68 54l9 8-9 8"/></g></svg></div><h2>القضية عشوائية</h2><p>${CASES.length} قضية، ومش هتتكرر غير لما تخلصوهم.</p></div>`+btn("deal","يلا نوزع");
   }else if(S.step==="deal"){
     const p=S.p[S.i];
     if(!S.open)h=`<div class="card"><p>ادّي الموبايل لـ</p><div class="big">${esc(p.name)}</div></div>`+btn("open","أنا "+esc(p.name)+"، ورّيني");
@@ -188,9 +188,9 @@ app.addEventListener("click",e=>{
   render();window.scrollTo(0,0);effects(a);
 });
 document.getElementById("again").onclick=()=>{if(S.step==="setup"||confirm("تبدأوا من الأول؟")){fresh(S.names);render()}};
-const snd=document.getElementById("snd");
-snd.textContent=mute?"🔇":"🔊";
-snd.onclick=()=>{mute=!mute;try{localStorage.setItem("amelly-mute",mute?"1":"0")}catch(e){}snd.textContent=mute?"🔇":"🔊";SFX.tap()};
+const snd=document.getElementById("snd"),ON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
+snd.innerHTML=mute?OFF:ON;
+snd.onclick=()=>{mute=!mute;try{localStorage.setItem("amelly-mute",mute?"1":"0")}catch(e){}snd.innerHTML=mute?OFF:ON;SFX.tap()};
 fresh();render();
 </script>
 </body>
