@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طور الجريمة — على مين؟</title>
+<meta name="description" content="طور الجريمة من لعبة على مين: أدوار سرية وأدلة وتصويت، على موبايل واحد.">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0c10;color:#f4f4f6;font-family:Cairo,Tahoma,sans-serif;line-height:1.7;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 80% 5%,#c2334d55,transparent 45%),radial-gradient(circle at 10% 90%,#6a3df055,transparent 45%);z-index:-1}
+main{max-width:460px;margin:auto;padding:20px 16px 40px;text-align:center}
+nav{display:flex;justify-content:space-between;margin-bottom:8px}
+nav a,nav button{color:#8d909c;background:none;border:0;font:inherit;text-decoration:none;cursor:pointer;padding:0}
+h1{color:#ffc247;font-size:40px;margin:6px 0}h2{font-size:26px;margin:8px 0}
+p{color:#c5c8d0}
+.card{background:#ffffff0f;border:1px solid #ffffff22;border-radius:24px;padding:20px;margin:16px 0}
+button.b,button.o{width:100%;font:inherit;font-weight:900;font-size:19px;border-radius:99px;padding:13px;margin:7px 0;border:0;cursor:pointer}
+button.b{background:#ffc247;color:#14110d}button.b:disabled{opacity:.35}
+button.o{background:#ffffff12;color:#fff;border:2px solid #ffffff22}
+button.o.on{border-color:#ffc247;background:#ffc24733}
+input{width:100%;font:inherit;background:#ffffff12;border:2px solid #ffffff22;border-radius:16px;color:#fff;padding:10px 14px;margin:6px 0;text-align:start}
+.big{font-size:30px;font-weight:900;color:#5ce0b8}
+.bad{background:#c2334d;border-radius:18px;padding:12px;margin-top:14px;font-weight:700}
+.good{background:#1f8f7a;border-radius:18px;padding:12px;margin-top:14px;font-weight:700}
+ul{list-style:none;padding:0;text-align:start}li{border-bottom:1px solid #ffffff18;padding:8px 0}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">‹ الموقع</a><button id="again">من الأول</button></nav>
+<div id="app"></div>
+</main>
+<script>
+const CASES=[
+{t:"تورتة الفرح اختفت",s:"قبل ما العرسان يقطعوا التورتة بخمس دقايق، اختفت من القاعة!",
+jobs:["المصوّر","بتاع الدي جي","الحلواني","الكوافير","سواق الزفة","الجرسون","خالة العروسة","بواب القاعة"],
+one:["اللي خد التورتة كان جوه القاعة وعارف مكانها كويس.","فيه أثر كريمة رايح ناحية ترابيزة عليها شنط الشغل.","شاهد صغير قال: «شفت نور فلاش ورا الستارة».","التورتة خرجت في شنطة كبيرة محدش فكّر يفتشها.","فيه شنطة عدسات ريحتها فانيليا.","آخر صورة على الكاميرا: التورتة ناقصة منها حتة."],
+two:["واحد طفّى النور من لوحة التحكم، وواحد تاني اتحرك في الضلمة.","فيه أثر كريمة رايح ناحية ترابيزة عليها شنط الشغل.","الأغنية وقفت في نفس اللحظة اللي النور طفى فيها.","التورتة خرجت في شنطة كبيرة محدش فكّر يفتشها.","فيه شنطة عدسات ريحتها فانيليا.","على زرار السماعة فيه بصمة كريمة."],
+story1:"المصوّر جاع من طول الفرح، استنى الكل ينشغل، وشال التورتة في شنطة العدسات. وما قدرش يقاوم يصوّرها قبل ما ياكل منها.",
+story2:"المصوّر اتفق مع بتاع الدي جي: الدي جي يوقف الأغنية ويطفي النور، والمصوّر يشيل التورتة في شنطة العدسات. واقتسموها ورا الستارة."},
+{t:"قط الحاجة أم سيد",s:"«مشمش» قط الحاجة أم سيد اختفى من البلكونة، والعمارة كلها مقلوبة.",
+jobs:["بتاع السمك","البواب","النجار","بتاع الأنابيب","الخياطة","مدرس الدروس","بتاع الدليفري","المكوجي"],
+one:["مشمش ما بيمشيش مع حد غير لو فيه أكل بيحبه.","الجيران شموا ريحة زفارة على السلم.","اللي خده عنده محل قريب فيه فيران كتير.","فيه قشر على أرض البلكونة.. قشر سمك.","الحاجة أم سيد كانت لسه متخانقة على سعر كيلو.","صوت مياو طالع من ورا تلاجة تلج كبيرة."],
+two:["حد فتح باب العمارة بالليل ومعاه المفتاح.","الجيران شموا ريحة زفارة على السلم.","كاميرا المدخل اتغطت بحتة قماشة من اللي بيتمسح بيها السلم.","فيه قشر على أرض البلكونة.. قشر سمك.","اللي المفروض يصحى على أي صوت قال إنه كان «نايم».","صوت مياو طالع من ورا تلاجة تلج كبيرة."],
+story1:"الفيران بهدلت محل بتاع السمك، فاستلف مشمش بحتة بلطية، وخبّاه ورا تلاجة التلج يشتغل وردية ليل.",
+story2:"بتاع السمك كان محتاج قط للفيران، والبواب فتح له الباب وغطى الكاميرا مقابل كيلو جمبري. ومشمش دلوقتي شغال في المحل."},
+{t:"كاس الدورة اختفى",s:"كاس دورة الشارع اللي كان على رف القهوة اختفى ليلة النهائي.",
+jobs:["النقّاش","القهوجي","حكم الماتش","كابتن الفريق","بتاع العصير","الحلاق","السباك","صاحب محل الموبايلات"],
+one:["الكاس اتاخد من فوق الرف، واللي خده طلع على سلم.","فيه جرنال قديم مفروش تحت الرف.","على الحيطة صوابع لونها دهبي.","اللي خده كان عايز «يلمّعه» على طريقته.","فيه جردل وفرشة اتنسوا ورا باب القهوة.","هدوم المشتبه فيه عليها نقط بوية."],
+two:["باب القهوة ما اتكسرش، حد فتحه من جوه.","فيه جرنال قديم مفروش تحت الرف.","على الحيطة صوابع لونها دهبي.","دفتر الحساب فيه «دين اتشطب» بتاريخ الليلة دي.","فيه جردل وفرشة اتنسوا ورا باب القهوة.","كوباية شاي سخنة كانت مستنية حد بعد ميعاد القفل."],
+story1:"النقّاش وقّع الكاس وهو بيدهن، فاتعوج. خده يصلّحه ويرشّه دهبي قبل ما حد ياخد باله.",
+story2:"النقّاش وقّع الكاس وهو بيدهن، والقهوجي فتح له بالليل عشان يصلّحه ويرشّه دهبي، مقابل إنه يشطب دينه."}
+];
+const ROLES=["العصبي","المتفلسف","الخواف","الفشّار","البخيل","الدرامي","المحامي","الطيب زيادة","اللي مش مركز","بتاع نظرية المؤامرة","المتفائل زيادة","النكدي","المثقف","اللي كل كلامه أمثال"];
+let S;
+const app=document.getElementById("app");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rnd=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fresh(keep){S={step:"setup",names:keep||["","","",""],c:0,i:0,open:false,r:0,pick:null,last:null}}
+const alive=()=>S.p.filter(x=>!x.out);
+function deal(){
+  const n=S.names.length,cs=CASES[S.c],two=n>=6;
+  const idx=rnd([...Array(n).keys()]),roles=rnd(ROLES);
+  S.two=two;S.p=S.names.map((name,k)=>({name:name.trim()||"لاعب "+(k+1),job:cs.jobs[idx[k]],role:roles[k],bad:idx[k]===0||(two&&idx[k]===1),out:false}));
+  S.i=0;S.open=false;S.r=0;S.step="deal";
+  if(location.hostname.endsWith("github.io"))fetch("https://abacus.jasoncameron.dev/hit/ala-meen-f8462983/rounds",{cache:"no-store"}).catch(()=>{});
+}
+const btn=(a,t,extra="")=>`<button class="b" data-a="${a}" ${extra}>${t}</button>`;
+function render(){
+  const cs=CASES[S.c];let h="";
+  if(S.step==="setup"){
+    h=`<h1>طور الجريمة</h1><p>من ٤ لـ ٨ لاعيبة. من ٦ لاعيبة يبقى فيه اتنين مجرمين.</p><div class="card">`+
+    S.names.map((v,k)=>`<input data-n="${k}" value="${esc(v)}" placeholder="لاعب ${k+1}" maxlength="16">`).join("")+
+    (S.names.length<8?`<button class="o" data-a="add">+ لاعب</button>`:"")+(S.names.length>4?`<button class="o" data-a="del">- لاعب</button>`:"")+`</div><h2>اختاروا القضية</h2>`+
+    CASES.map((c,k)=>`<button class="o ${k===S.c?"on":""}" data-a="case" data-k="${k}">${c.t}</button>`).join("")+btn("deal","يلا نوزع");
+  }else if(S.step==="deal"){
+    const p=S.p[S.i];
+    if(!S.open)h=`<div class="card"><p>ادّي الموبايل لـ</p><div class="big">${esc(p.name)}</div></div>`+btn("open","أنا "+esc(p.name)+"، ورّيني");
+    else h=`<div class="card"><p>شغلانتك</p><div class="big">${p.job}</div><p>وشخصيتك</p><h2>${p.role}</h2>`+
+      (p.bad?`<div class="bad">إنت المجرم! ضلّلهم وماتتكشفش.</div>`:`<div class="good">إنت بريء. اكشف المجرم.</div>`)+`</div>`+btn("next","خبّي وادّي اللي بعدي");
+  }else if(S.step==="intro"){
+    h=`<div class="card"><h2>${cs.t}</h2><p>${cs.s}</p><p>فيكم <b>${S.two?"اتنين مجرمين":"مجرم واحد"}</b>.</p></div><p>كل واحد يعرّف نفسه بشغلانته، ويتكلم بأسلوب شخصيته من غير ما يقول هي إيه.</p>`+btn("clue","أول دليل");
+  }else if(S.step==="clue"){
+    const list=S.two?cs.two:cs.one;
+    h=`<div class="card"><p>الدليل رقم ${S.r+1}</p><h2>${list[S.r]||"مفيش أدلة تانية.. اعتمدوا على كلامهم."}</h2></div><p>اتناقشوا، وكل واحد يدافع عن نفسه بأسلوبه.</p>`+btn("vote","يلا نصوّت");
+  }else if(S.step==="vote"){
+    h=`<h2>مين أكتر واحد شاكين فيه؟</h2>`+S.p.map((p,k)=>p.out?"":`<button class="o ${S.pick===k?"on":""}" data-a="pick" data-k="${k}">${esc(p.name)} — ${p.job}</button>`).join("")+btn("out","أكدوا التصويت",S.pick===null?"disabled":"");
+  }else if(S.step==="result"){
+    const p=S.p[S.last];
+    h=`<div class="card"><div class="big">${esc(p.name)}</div><div class="${p.bad?"good":"bad"}">${p.bad?"مسكتوا مجرم!":"ظلمتوه.. طلع بريء."}</div></div>`+btn("more","الدليل اللي بعده");
+  }else{
+    h=`<h1>${S.win?"الأبرياء كسبوا":"المجرم كسب"}</h1><div class="card"><h2>اللي حصل</h2><p>${S.two?cs.story2:cs.story1}</p></div><div class="card"><ul>`+
+    S.p.map(p=>`<li><b>${esc(p.name)}</b> ${p.bad?"🔴 مجرم":""}<br>${p.job} · شخصيته: ${p.role}</li>`).join("")+`</ul></div>`+btn("new","قضية تانية");
+  }
+  app.innerHTML=h;
+}
+app.addEventListener("input",e=>{if(e.target.dataset.n!==undefined)S.names[+e.target.dataset.n]=e.target.value});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=+b.dataset.k;
+  if(a==="add")S.names.push("");
+  else if(a==="del")S.names.pop();
+  else if(a==="case")S.c=k;
+  else if(a==="deal")deal();
+  else if(a==="open")S.open=true;
+  else if(a==="next"){S.open=false;if(++S.i>=S.p.length)S.step="intro"}
+  else if(a==="clue")S.step="clue";
+  else if(a==="vote"){S.pick=null;S.step="vote"}
+  else if(a==="pick")S.pick=k;
+  else if(a==="out"){S.p[S.pick].out=true;S.last=S.pick;
+    const bad=alive().filter(x=>x.bad).length,good=alive().length-bad;
+    if(!bad){S.win=true;S.step="end"}else if(good<=bad){S.win=false;S.step="end"}else S.step="result"}
+  else if(a==="more"){S.r++;S.step="clue"}
+  else if(a==="new")fresh(S.names);
+  render();window.scrollTo(0,0);
+});
+document.getElementById("again").onclick=()=>{if(S.step==="setup"||confirm("تبدأوا من الأول؟")){fresh(S.names);render()}};
+fresh();render();
+</script>
+</body>
+</html>
