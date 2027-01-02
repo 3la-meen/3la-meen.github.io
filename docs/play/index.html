@@ -111,7 +111,7 @@ function view(){
  const t=L(),P=S.players,me=P[S.i];
  if(S.step==="setup")return setup();
  if(S.step==="roles"){if(!S.open)return passCard(me,t.peek)+btn("open",t.show)+"</div>";
-  const r=role(me.role);return `<div class="face">${FACES[me.face]}</div><h2>${esc(me.name)}</h2><div class="card"><p>${me.role[0]==="s"?t.secretYou:t.yours}</p><div class="big">${r[0]}</div><p>${r[1]}</p></div>${btn("next",t.hide)}`;}
+  const r=role(me.role);return `<div class="face">${FACES[me.face]}</div><h2>${esc(me.name)}</h2><div class="card"><p>${me.role[0]==="s"?t.secretYou:t.yours}</p><div class="big">${r[0]}</div><p>${r[1]}</p></div>${btn("next",t.hide)}<div class="card"><h2>${t.how}</h2><p>${S.lang==="en"?"Don't say your role. After everyone has seen theirs, a scene and a question appear. Answer in character, then guess each other's roles.":"ماتقولش دورك. بعد ما الكل يشوف دوره هيظهر موقف وسؤال، وكل واحد يرد بأسلوب شخصيته، وفي الآخر تخمّنوا أدوار بعض."}</p></div>${window.adSlot?adSlot():""}`;}
  if(S.step==="ready")return `<h2>${t.theScene}</h2><div class="card"><div class="big">${scene()}</div><p><b>❓ ${question()}</b></p><p>${t.center}</p></div>${btn("go",t.go)}`;
  if(S.step==="talk")return `<p>${scene()}</p><h2>❓ ${question()}</h2><div class="timer" id="t"></div><div class="who">${P.map(p=>`<span><b>${FACES[p.face]}</b>${esc(p.name)}</span>`).join("")}</div>${btn("pause",S.end?t.pause:t.resume,"alt")}${btn("vote",t.vote)}<p>${t.careful}</p>`;
  if(S.step==="vote"){if(!S.open)return passCard(me,t.voteTime)+btn("open",t.startVote)+"</div>";

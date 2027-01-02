@@ -1,4 +1,6 @@
 // شاشة إعلان قبل بداية كل دور. الزرار بيعدّيها على طول.
+// إعلان تحت شرح اللعبة في شاشة دور كل لاعب
+window.adSlot=()=>navigator.onLine?'<div style="margin:56px 0 24px;text-align:center"><small style="display:block;opacity:.6;margin-bottom:6px">'+(document.documentElement.lang==="en"?"Ad":"إعلان")+'</small><iframe src="../ad.html" width="300" height="250" scrolling="no" title="ad" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="border:0;max-width:100%"></iframe></div>':"";
 (()=>{
   let pass=false;
   document.addEventListener("click",e=>{

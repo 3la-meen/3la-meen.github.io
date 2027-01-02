@@ -152,7 +152,7 @@ function render(){
     const p=S.p[S.i];
     if(!S.open)h=`<div class="card"><p>ادّي الموبايل لـ</p><div class="big">${esc(p.name)}</div></div>`+btn("open","أنا "+esc(p.name)+"، ورّيني");
     else h=`<div class="card"><p>شغلانتك</p><div class="big">${p.job}</div><p>وشخصيتك</p><h2>${p.role}</h2>`+
-      (p.bad?`<div class="bad">إنت المجرم! ضلّلهم وماتتكشفش.</div>`:`<div class="good">إنت بريء. اكشف المجرم.</div>`)+`</div>`+btn("next","خبّي وادّي اللي بعدي");
+      (p.bad?`<div class="bad">إنت المجرم! ضلّلهم وماتتكشفش.</div>`:`<div class="good">إنت بريء. اكشف المجرم.</div>`)+`</div>`+btn("next","خبّي وادّي اللي بعدي")+`<div class="card"><h2>إزاي تلعب</h2><p>اتكلم بأسلوب شخصيتك. بعد كل دليل اتناقشوا وصوّتوا على اللي شاكين فيه. الأبرياء يكسبوا لو مسكوا كل المجرمين، والمجرمين يكسبوا لو عددهم بقى قد الأبرياء.</p></div>`+(window.adSlot?adSlot():"");
   }else if(S.step==="intro"){
     h=`<div class="card"><h2>${cs.t}</h2><p>${cs.s}</p><p>فيكم <b>${S.two?"اتنين مجرمين":"مجرم واحد"}</b>.</p></div><p>كل واحد يعرّف نفسه بشغلانته، ويتكلم بأسلوب شخصيته من غير ما يقول هي إيه.</p>`+btn("clue","أول دليل");
   }else if(S.step==="clue"){
